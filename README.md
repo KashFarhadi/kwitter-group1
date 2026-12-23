@@ -1,3 +1,26 @@
+# Kwitter
+
+A team assignment: a React and Redux front end for a micro-blogging site. Only the login page and a placeholder profile page were built.
+
+## Run it
+
+Needs Node 24.15 or newer (22.22.2 or newer also works). The app is built with [Vite](https://vite.dev/). Both `package-lock.json` and `yarn.lock` are kept up to date, so use either npm or Yarn 1. npm also rewrites `yarn.lock` when it installs, so discard that change with `git restore yarn.lock`.
+
+```sh
+npm ci             # or: yarn install --frozen-lockfile
+npm start          # development server at http://localhost:3001
+npm run build      # production build in build/
+npx vite preview   # serve the build at http://localhost:4173/
+```
+
+`npm test` runs Vitest, but the project has no test files yet.
+
+Logging in needs the Kwitter back end, which is not part of this repository. The app calls `http://localhost:3000` (set in `src/actions/constants/index.js`). The hosted copy at `kwitter-api.herokuapp.com` no longer exists, so without your own API the pages load but login fails.
+
+The `semantic-ui` build package was removed because the app does not import it. It only rebuilt the theme sources in `semantic/`, which the app does not use. The app's styles come from `semantic-ui-css`.
+
+## Assignment
+
 ## Overview
 
 You will be working in teams to make a clone of a common [micro-blogging](https://en.wikipedia.org/wiki/Microblogging) platform. You will be given a back-end API for you to form your front-end application around. The API will include endpoints relating to authentication, users, messages, and likes. Your project must incorporate a majority of the endpoints given in the API.
